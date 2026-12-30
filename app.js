@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s),main=$('main');
 const blank=()=>({bank:[],bills:[],reco:null});
 let db=blank();try{db={...db,...JSON.parse(localStorage.ap_db||'{}')}}catch{}
-let view='Dashboard',tab=0,pending=null;
+let view=history.state?.v||'Dashboard',tab=0,pending=null;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 function toast(m,err){const d=document.createElement('div');d.textContent=m;if(err)d.className='err';$('#toast').append(d);setTimeout(()=>d.remove(),6000)}
 function save(){try{localStorage.ap_db=JSON.stringify(db)}catch{toast('Browser storage is full. Export a backup, then clear data.',1)}}
@@ -139,10 +139,16 @@ Dashboard(){
  <div class="box">Optional return check<p>GSTR-1 output tax <input id="g1" type="number"> GSTR-3B output tax <input id="g3" type="number"> GSTR-3B ITC claimed <input id="gi" type="number"></p><button id="chk">Check returns</button><div id="chkOut"></div><small>Sales tax from uploaded bills: ${money(out)}</small></div>`;
  if(q)h+=TABS.map((t,i)=>`<button class="tab c${i} ${i==tab?'on':''}" data-tab="${i}">${t}: ${q.res[i].length}, ${money(sum(q.res[i],r=>r.impact))}</button>`).join('')+table(q.res[tab],['party','gstin','inv','date',...NUMS,...(tab==1?['difference']:[])])+'<button id="rx">Export report to Excel</button>';return h},
 'Sync & Export'(){return`<div class="box"><p>Records are stored only in this browser. To move them to another device, export a backup there and import it here. Import replaces current records.</p><button id="bk">Export backup</button>${pick('Import backup','backup','.json')}<button id="clr">Clear all records</button></div>`}};
-function render(){$('nav').innerHTML='<b>AccountPro</b>'+Object.keys(views).map(v=>`<button data-go="${v}" class="${v==view?'on':''}">${v}</button>`).join('')+'<button id="gear">Settings</button>';main.innerHTML=`<h2>${view}</h2>`+views[view]()}
+function render(){$('nav').innerHTML='<b>AccountPro</b>'+Object.keys(views).map(v=>`<button data-go="${v}" class="${v==view?'on':''}">${v}</button>`).join('')+'<button id="gear">Settings</button>';main.innerHTML=(view=='Dashboard'?'':'<button data-go="Dashboard">← Back</button>')+`<h2>${view}</h2>`+views[view]()}
+function go(v){
+ $('nav').classList.remove('open');
+ if(v!=view){if(v=='Dashboard'&&history.state)return history.back();history[history.state?'replaceState':'pushState']({v},'');view=v}
+ render();
+}
+addEventListener('popstate',e=>{view=e.state?.v||'Dashboard';$('#set').close();$('nav').classList.remove('open');render()});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(d.go){view=d.go;$('nav').classList.remove('open');render()}
+ if(d.go)go(d.go);
  if(d.tab){tab=+d.tab;render()}
  if(d.del){const [k,i]=d.del.split('.');db[k].splice(i,1);save();render()}
  ({menu:()=>$('nav').classList.toggle('open'),gear:()=>{$('#key').value=localStorage.ap_key||'';$('#model').value=localStorage.ap_model||'gemini-3.5-flash';$('#set').showModal()},
