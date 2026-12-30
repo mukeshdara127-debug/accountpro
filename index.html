@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AccountPro Tally &amp; GST Suite</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0f3d3e">
+<style>
+:root{--ink:#14302f;--side:#0f3d3e;--bg:#f3f6f5;--card:#fff;--line:#d5e0dd;--acc:#0b7a67;--bad:#b42318;--warn:#a15c00}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+nav{position:fixed;inset:0 auto 0 0;width:220px;background:var(--side);padding:16px;z-index:5;overflow:auto}
+nav b{color:#fff;font-size:18px;display:block;margin-bottom:16px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#cfe5e1}nav button.on{background:#ffffff22;color:#fff}
+main{margin-left:220px;padding:20px}#menu{display:none}
+button,.btn{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer;margin:2px}
+input,select{font:inherit;padding:7px;border:1px solid var(--line);border-radius:4px;background:#fff;max-width:100%}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.stats{display:flex;gap:14px;flex-wrap:wrap}.stats .box{flex:1;min-width:160px;font-size:28px}.stats small{display:block;font-size:13px}
+.scroll{overflow:auto;max-height:65vh}table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#e3efec}td input{border:0;min-width:110px}
+.tab{background:#fff;color:var(--ink)}.tab.on{outline:3px solid var(--ink)}.c0{border-color:var(--acc)}.c1{border-color:var(--warn)}.c2{border-color:var(--bad)}.c3{border-color:#355c9a}
+#toast{position:fixed;right:12px;bottom:12px;z-index:9}#toast div{background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px;margin-top:6px;max-width:320px}#toast .err{background:var(--bad)}
+dialog{border:0;border-radius:10px;width:min(420px,92vw)}
+@media(max-width:760px){nav{display:none}nav.open{display:block}main{margin:0;padding:64px 10px}#menu{display:block;position:fixed;top:10px;left:10px;z-index:6}nav.open{padding-top:64px}}
+</style></head><body>
+<button id="menu">☰ Menu</button><nav></nav><main></main><div id="toast" aria-live="polite"></div>
+<dialog id="set"><h3>Settings</h3><p>Gemini API key<br><input id="key" type="password" size="36"></p><p>Model<br><input id="model" size="36"></p>
+<p>The key stays in this browser. PDFs and images you upload are sent to Google for reading.</p><button id="saveSet">Save settings</button><button onclick="set.close()">Close</button></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="app.js"></script></body></html>
