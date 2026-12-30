@@ -17,6 +17,21 @@ th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;white-space:n
 #toast{position:fixed;right:12px;bottom:12px;z-index:9}#toast div{background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px;margin-top:6px;max-width:320px}#toast .err{background:var(--bad)}
 dialog{border:0;border-radius:10px;width:min(420px,92vw)}
 @media(max-width:760px){nav{display:none}nav.open{display:block}main{margin:0;padding:64px 10px}#menu{display:block;position:fixed;top:10px;left:10px;z-index:6}nav.open{padding-top:64px}}
+
+label.btn{display:inline-block;text-align:center}
+body{background:#eef3f0}
+.hero{background:linear-gradient(150deg,#0b3b36,#11685a);color:#fff;border-radius:22px;padding:22px;margin-bottom:14px}
+.hero big{display:block;font-size:44px;font-weight:700;line-height:1.1;margin:4px 0}
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;border-top:1px solid #ffffff33;padding-top:12px}
+.split b{display:block;font-size:22px}
+.gst{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+.bar{height:10px;border-radius:9px;background:#e3ebe8;margin:4px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;background:#0b7a67}.bar.out i{background:#d98a1f}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.tiles button{margin:0;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:118px}
+.tiles span{display:block;font-size:28px}.tiles b{display:block}.tiles small{color:#5b6f6b}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style></head><body>
 <button id="menu">☰ Menu</button><nav></nav><main></main><div id="toast" aria-live="polite"></div>
 <dialog id="set"><h3>Settings</h3><p>Gemini API key<br><input id="key" type="password" size="36"></p><p>Model<br><input id="model" size="36"></p>
